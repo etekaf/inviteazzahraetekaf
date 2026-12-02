@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوتنامه مراسم معنوی اعتکاف - فصل بندگی</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: #071a16;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(24, 82, 70, 0.75) 0%, rgba(7, 26, 22, 0.96) 75%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M30 12L48 30L30 48L12 30Z'/%3E%3C/g%3E%3C/svg%3E");
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #f3e5ab;
+            user-select: none;
+            position: relative;
+        }
+
+        /* قاب طلایی تذهیب‌مانند دور صفحه */
+        .page-frame {
+            position: fixed;
+            inset: 14px;
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 18px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .page-frame::after {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.14);
+            border-radius: 13px;
+        }
+
+        /* ذرات نور معلق */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(243, 229, 171, 0.9) 0%, rgba(212, 175, 55, 0) 70%);
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+        }
+
+        /* محتوای اصلی صفحه اولیه */
+        .landing-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 480px;
+            padding: 36px 24px;
+            gap: 28px;
+        }
+
+        /* بخش بالای صفحه (بسم‌الله و عنوان) */
+        .landing-header {
+            text-align: center;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .landing-header.hidden {
+            opacity: 0;
+            transform: translateY(-15px);
+            pointer-events: none;
+        }
+
+        .bismillah {
+            font-size: 0.95rem;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-weight: 400;
+            opacity: 0.95;
+        }
+
+        .main-title {
+            font-size: 1.65rem;
+            font-weight: 700;
+            background: linear-gradient(180deg, #fff6d1 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .subtitle-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .subtitle-line {
+            width: 45px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        .subtitle-text {
+            font-size: 0.95rem;
+            color: #e6d6a3;
+            letter-spacing: 0.5px;
+        }
+
+        /* هاله نور پشت پاکت */
+        .envelope-area {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .envelope-glow {
+            position: absolute;
+            width: 340px;
+            height: 240px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: glowPulse 3.5s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* ساختار پاکت نامه */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            perspective: 1200px;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+
+        .envelope-wrapper.open:hover {
+            transform: none;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #b89b66;
+            border-radius: 6px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .card-preview {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 270px;
+            height: 170px;
+            background: #fff;
+            border-radius: 6px;
+            z-index: 2;
+            overflow: hidden;
+            transition: transform 0.5s ease 0s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .card-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #d4b886;
+            border-right: 150px solid #c9ac77;
+            border-bottom: 105px solid #dec495;
+            border-top: 95px solid transparent;
+            border-radius: 0 0 6px 6px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 118px solid #e6cf9e;
+            transform-origin: top center;
+            transition: transform 0.5s ease 0.4s, z-index 0s linear 0.65s;
+            z-index: 4;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15));
+        }
+
+        /* مهر لوگوی فصل بندگی */
+        .seal {
+            position: absolute;
+            top: 68px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 84px;
+            height: 84px;
+            background: #ffffff;
+            border: 3px solid #d4af37;
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 7px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+            transition: opacity 0.3s ease 0.85s, transform 0.3s ease 0.85s;
+        }
+
+        .seal img {
+            width: 150%;
+            height: 200%;
+            object-fit: contain;
+        }   
+
+        /* حالت باز شدن پاکت */
+        .envelope-wrapper.open .seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.8);
+            transition: opacity 0.25s ease 0s, transform 0.25s ease 0s;
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+            transition: transform 0.55s ease 0.1s, z-index 0s linear 0.35s;
+        }
+
+        .envelope-wrapper.open .card-preview {
+            transform: translateY(-135px);
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+        }
+
+        /* بخش پایین صفحه (متن معنوی و راهنما) */
+        .landing-footer {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .landing-footer.hidden {
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+        }
+
+        .poetic-text {
+            font-size: 0.95rem;
+            color: #d4c590;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .hint-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: #f3e5ab;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.88rem;
+            cursor: pointer;
+            animation: pulse 2.2s infinite;
+            backdrop-filter: blur(4px);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.3); }
+            50% { transform: scale(1.03); box-shadow: 0 0 14px 2px rgba(212, 175, 55, 0.25); }
+        }
+
+        /* صفحه تمام‌صفحه دعوتنامه و مدعوین */
+        .full-invitation {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 26, 22, 0.96);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .full-invitation.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .top-bar {
+            width: 100%;
+            max-width: 600px;
+            padding: 14px 16px 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            z-index: 30;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(19, 59, 51, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 25px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #d4c590;
+            font-family: inherit;
+            font-size: 0.88rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn.active {
+            background: #d4af37;
+            color: #071a16;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: rgba(19, 59, 51, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            color: #f3e5ab;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .close-btn:hover {
+            background: rgba(212, 175, 55, 0.3);
+            transform: scale(1.05);
+        }
+
+        .zoom-stage {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            touch-action: none;
+            padding: 10px 16px;
+        }
+
+        .zoom-stage img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            border: 2px solid #d4af37;
+            transform-origin: center center;
+            transition: transform 0.1s ease-out;
+            cursor: zoom-in;
+            will-change: transform;
+        }
+
+        .bottom-bar {
+            width: 100%;
+            padding: 10px 16px 18px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            z-index: 30;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #e5c158 0%, #c59b27 100%);
+            color: #071a16;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 10px 22px;
+            border-radius: 28px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .zoom-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(19, 59, 51, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            padding: 5px 10px;
+            border-radius: 28px;
+            backdrop-filter: blur(8px);
+        }
+
+        .zoom-controls button {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #f3e5ab;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .zoom-controls button.reset-btn {
+            width: auto;
+            padding: 0 12px;
+            border-radius: 18px;
+            font-size: 0.82rem;
+            font-weight: normal;
+        }
+
+        .zoom-controls button:hover {
+            background: rgba(212, 175, 55, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- قاب تزئینی و ذرات نور معلق -->
+    <div class="page-frame"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- صفحه اولیه -->
+    <div class="landing-content">
+        <div class="landing-header" id="landingHeader">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <h1 class="main-title">مراسم معنوی اعتکاف</h1>
+            <div class="subtitle-wrap">
+                <span class="subtitle-line"></span>
+                <span class="subtitle-text">فصل بندگی</span>
+                <span class="subtitle-line"></span>
+            </div>
+        </div>
+
+        <div class="envelope-area">
+            <div class="envelope-glow"></div>
+            <div class="envelope-wrapper" id="envelope" onclick="openInvitation()">
+                <div class="envelope-back"></div>
+                <div class="card-preview">
+                    <img src="invitation.jpg" alt="دعوتنامه اعتکاف">
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="seal">
+                    <img src="logo.png" alt="فصل بندگی">
+                </div>
+            </div>
+        </div>
+
+        <div class="landing-footer" id="landingFooter">
+            <p class="poetic-text">سه روز خلوت عاشقانه با معبود...</p>
+            <div class="hint-pill" onclick="openInvitation()">
+                <span>برای بازکردن دعوتنامه روی پاکت کلیک کنید</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه تمام‌صفحه دعوتنامه و مدعوین -->
+    <div class="full-invitation" id="fullCard">
+        <div class="top-bar">
+            <div class="tabs">
+                <button class="tab-btn active" id="tabInvitation" onclick="switchPoster('invitation')">دعوتنامه</button>
+                <button class="tab-btn" id="tabGuests" onclick="switchPoster('guests')">مدعوین مراسم</button>
+            </div>
+            <button class="close-btn" onclick="closeInvitation()" title="بستن">✕</button>
+        </div>
+
+        <div class="zoom-stage" id="zoomStage">
+            <img src="invitation.jpg" id="zoomImg" alt="دعوتنامه اعتکاف" draggable="false">
+        </div>
+
+        <div class="bottom-bar">
+            <a href="https://survey.porsline.ir/s/AnztB19g" target="_blank" rel="noopener noreferrer" class="register-btn">
+                ثبت‌نام در مراسم اعتکاف
+            </a>
+
+            <div class="zoom-controls">
+                <button onclick="changeZoom(0.4)" title="بزرگ‌نمایی">+</button>
+                <button onclick="changeZoom(-0.4)" title="کوچک‌نمایی">-</button>
+                <button class="reset-btn" onclick="resetZoom()">بازنشانی</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ساخت ذرات نور معلق در پس‌زمینه
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 18; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 6 + 3;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${Math.random() * 100}%`;
+            p.style.animationDuration = `${Math.random() * 10 + 8}s`;
+            p.style.animationDelay = `${Math.random() * 8}s`;
+            particlesContainer.appendChild(p);
+        }
+
+        let isOpened = false;
+        let openTimer = null;
+
+        function openInvitation() {
+            if (isOpened) return;
+            isOpened = true;
+
+            document.getElementById('landingHeader').classList.add('hidden');
+            document.getElementById('landingFooter').classList.add('hidden');
+            document.getElementById('envelope').classList.add('open');
+
+            openTimer = setTimeout(() => {
+                document.getElementById('fullCard').classList.add('show');
+            }, 1450);
+        }
+
+        function closeInvitation() {
+            clearTimeout(openTimer);
+            document.getElementById('fullCard').classList.remove('show');
+            resetZoom();
+
+            setTimeout(() => {
+                document.getElementById('envelope').classList.remove('open');
+                document.getElementById('landingHeader').classList.remove('hidden');
+                document.getElementById('landingFooter').classList.remove('hidden');
+                switchPoster('invitation');
+                isOpened = false;
+            }, 350);
+        }
+
+        function switchPoster(type) {
+            const imgEl = document.getElementById('zoomImg');
+            const tabInv = document.getElementById('tabInvitation');
+            const tabGuests = document.getElementById('tabGuests');
+
+            resetZoom();
+
+            if (type === 'guests') {
+                imgEl.src = 'guests.jpg';
+                imgEl.alt = 'پوستر مدعوین مراسم اعتکاف';
+                tabInv.classList.remove('active');
+                tabGuests.classList.add('active');
+            } else {
+                imgEl.src = 'invitation.jpg';
+                imgEl.alt = 'دعوتنامه اعتکاف';
+                tabGuests.classList.remove('active');
+                tabInv.classList.add('active');
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isOpened) {
+                closeInvitation();
+            }
+        });
+
+        // --- منطق زوم و جابه‌جایی (موبایل و کامپیوتر) ---
+        const stage = document.getElementById('zoomStage');
+        const img = document.getElementById('zoomImg');
+
+        let scale = 1;
+        let translateX = 0;
+        let translateY = 0;
+
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+
+        let initialPinchDistance = 0;
+        let initialScale = 1;
+
+        function updateTransform(smooth = false) {
+            img.style.transition = smooth ? 'transform 0.25s ease-out' : 'none';
+            img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+            img.style.cursor = scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in';
+        }
+
+        function clampScale(val) {
+            return Math.min(Math.max(val, 1), 4);
+        }
+
+        function changeZoom(delta) {
+            scale = clampScale(scale + delta);
+            if (scale === 1) {
+                translateX = 0;
+                translateY = 0;
+            }
+            updateTransform(true);
+        }
+
+        function resetZoom() {
+            scale = 1;
+            translateX = 0;
+            translateY = 0;
+            updateTransform(true);
+        }
+
+        stage.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.25 : -0.25;
+            scale = clampScale(scale + delta);
+            if (scale === 1) {
+                translateX = 0;
+                translateY = 0;
+            }
+            updateTransform(true);
+        }, { passive: false });
+
+        img.addEventListener('dblclick', () => {
+            if (scale > 1) {
+                resetZoom();
+            } else {
+                scale = 2.2;
+                updateTransform(true);
+            }
+        });
+
+        img.addEventListener('mousedown', (e) => {
+            if (scale <= 1) return;
+            isDragging = true;
+            startX = e.clientX - translateX;
+            startY = e.clientY - translateY;
+            updateTransform(false);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            translateX = e.clientX - startX;
+            translateY = e.clientY - startY;
+            updateTransform(false);
+        });
+
+        window.addEventListener('mouseup', () => {
+            if (isDragging) {
+                isDragging = false;
+                updateTransform(false);
+            }
+        });
+
+        function getTouchDistance(touches) {
+            const dx = touches[0].clientX - touches[1].clientX;
+            const dy = touches[0].clientY - touches[1].clientY;
+            return Math.hypot(dx, dy);
+        }
+
+        stage.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                isDragging = false;
+                initialPinchDistance = getTouchDistance(e.touches);
+                initialScale = scale;
+            } else if (e.touches.length === 1 && scale > 1) {
+                isDragging = true;
+                startX = e.touches[0].clientX - translateX;
+                startY = e.touches[0].clientY - translateY;
+            }
+        }, { passive: false });
+
+        stage.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2) {
+                e.preventDefault();
+                const currentDistance = getTouchDistance(e.touches);
+                scale = clampScale(initialScale * (currentDistance / initialPinchDistance));
+                if (scale === 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform(false);
+            } else if (e.touches.length === 1 && isDragging && scale > 1) {
+                e.preventDefault();
+                translateX = e.touches[0].clientX - startX;
+                translateY = e.touches[0].clientY - startY;
+                updateTransform(false);
+            }
+        }, { passive: false });
+
+        stage.addEventListener('touchend', (e) => {
+            if (e.touches.length < 2) {
+                isDragging = false;
+                if (scale <= 1.05) {
+                    resetZoom();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
